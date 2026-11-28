@@ -22,7 +22,7 @@ variable "kubernetes_version" {
 variable "node_instance_type" {
   description = "Type d'instance des nœuds"
   type        = string
-  default     = "t3.micro"
+  default     = "t3.small"
 }
 
 variable "node_desired_size" {
