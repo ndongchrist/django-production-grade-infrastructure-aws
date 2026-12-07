@@ -1,0 +1,47 @@
+# ──────────────────────────────────────────────────────────────
+# Réglages d'ArgoCD, installés par Terraform (infra/argocd.tf).
+# Objectif : une installation légère, adaptée à un petit cluster de démo.
+# ──────────────────────────────────────────────────────────────
+
+# Pas de connexion via GitHub/Google (Dex) : on utilise le compte "admin"
+dex:
+  enabled: false
+
+# Pas de notifications pour l'instant
+notifications:
+  enabled: false
+
+configs:
+  cm:
+    # Vérifie les changements dans Git toutes les 60 s environ (120 s par défaut)
+    timeout.reconciliation: 60s
+    # Petit délai aléatoire ajouté pour étaler les vérifications (60 s par défaut)
+    timeout.reconciliation.jitter: 15s
+
+# L'interface web n'est PAS exposée sur Internet : on y accède avec kubectl port-forward
+server:
+  service:
+    type: ClusterIP
+  resources:
+    requests: { cpu: 50m, memory: 64Mi }
+    limits: { memory: 256Mi }
+
+controller:
+  resources:
+    requests: { cpu: 100m, memory: 256Mi }
+    limits: { memory: 768Mi }
+
+repoServer:
+  resources:
+    requests: { cpu: 50m, memory: 128Mi }
+    limits: { memory: 512Mi }
+
+applicationSet:
+  resources:
+    requests: { cpu: 25m, memory: 64Mi }
+    limits: { memory: 256Mi }
+
+redis:
+  resources:
+    requests: { cpu: 25m, memory: 64Mi }
+    limits: { memory: 128Mi }

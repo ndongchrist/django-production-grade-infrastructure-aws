@@ -30,3 +30,11 @@ variable "node_desired_size" {
   type        = number
   default     = 2
 }
+
+# Jour 55 : version du chart Helm d'ArgoCD (chart 10.20.4 = ArgoCD v3.6.4).
+# Dernières versions : https://github.com/argoproj/argo-helm/releases
+variable "argocd_chart_version" {
+  description = "Version du chart Helm argo-cd"
+  type        = string
+  default     = "10.20.4"
+}
