@@ -1,0 +1,8 @@
+# Réglages d'Envoy Gateway (le contrôleur), installé par Terraform (infra/gateway.tf).
+# Le proxy Envoy lui-même est réglé dans le dépôt GitOps : platform/envoyproxy.yaml
+
+deployment:
+  envoyGateway:
+    resources:
+      requests: { cpu: 50m, memory: 128Mi }
+      limits: { memory: 512Mi }

@@ -12,6 +12,10 @@ notifications:
   enabled: false
 
 configs:
+  params:
+    # Jour 56 : le HTTPS est géré par la Gateway (certificat Let's Encrypt).
+    # ArgoCD reçoit donc du HTTP simple à l'intérieur du cluster.
+    server.insecure: true
   cm:
     # Vérifie les changements dans Git toutes les 60 s environ (120 s par défaut)
     timeout.reconciliation: 60s

@@ -22,6 +22,12 @@ output "argocd_password_cmd" {
 }
 
 output "argocd_ui_cmd" {
-  description = "Commande pour ouvrir l'interface d'ArgoCD sur https://localhost:8080"
-  value       = "kubectl -n argocd port-forward svc/argocd-server 8080:443"
+  description = "Accès de secours à ArgoCD sur http://localhost:8080 (adresse normale : https://argocd.<ton-domaine>)"
+  value       = "kubectl -n argocd port-forward svc/argocd-server 8080:80"
+}
+
+# Jour 56 : l'adresse du load balancer de la Gateway, à mettre dans les DNS (Namecheap)
+output "gateway_dns_cmd" {
+  description = "Commande pour lire l'adresse du load balancer de la Gateway"
+  value       = "kubectl get gateway main -n gateway -o jsonpath='{.status.addresses[0].value}'; echo"
 }

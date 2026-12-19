@@ -28,7 +28,9 @@ variable "node_instance_type" {
 variable "node_desired_size" {
   description = "Nombre de nœuds souhaité"
   type        = number
-  default     = 2
+  # Jour 56 : 3 nœuds. Un t3.small accepte au maximum 11 pods ; avec ArgoCD,
+  # Envoy Gateway et cert-manager, 2 nœuds ne suffisent plus.
+  default = 3
 }
 
 # Jour 55 : version du chart Helm d'ArgoCD (chart 10.20.4 = ArgoCD v3.6.4).
@@ -37,4 +39,19 @@ variable "argocd_chart_version" {
   description = "Version du chart Helm argo-cd"
   type        = string
   default     = "10.20.4"
+}
+
+# Jour 56 : versions des briques d'entrée HTTPS
+# Dernières versions : https://github.com/envoyproxy/gateway/releases
+variable "envoy_gateway_version" {
+  description = "Version du chart Helm Envoy Gateway"
+  type        = string
+  default     = "v1.9.4" # embarque la Gateway API v1.6.1
+}
+
+# Dernières versions : https://github.com/cert-manager/cert-manager/releases
+variable "cert_manager_version" {
+  description = "Version du chart Helm cert-manager"
+  type        = string
+  default     = "v1.21.3"
 }
